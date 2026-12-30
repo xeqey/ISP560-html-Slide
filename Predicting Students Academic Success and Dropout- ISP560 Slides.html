@@ -204,10 +204,16 @@ h2 .gr, h2 .yl { display: inline-block; line-height: 1.06; padding: 0 .16em; bor
 #three { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; max-width: none; max-height: none; pointer-events: none; }
 
 /* === SLIDE 1: TITLE === */
-.s1 .tilt { left: 110px; top: 270px; width: 1100px; transform-origin: 0 50%; transition: transform .3s ease-out; }
+.s26 .who { top: 262px; width: 398px; height: 690px; padding: 24px; box-sizing: border-box; }
+.s26 .pic { position: relative; width: 350px; height: 400px; border-radius: 16px; overflow: hidden; display: grid; place-items: center; background: linear-gradient(160deg, color-mix(in srgb, var(--c) 62%, #0a1022), color-mix(in srgb, var(--c) 16%, #0a1022)); }
+.s26 .pic img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.s26 .pic b { font-size: 170px; font-weight: 600; line-height: 1; color: var(--ink); }
+.s26 .who h3 { margin: 22px 0 2px; font-size: 48px; line-height: 1.15; font-weight: 600; color: var(--c); }
+.s26 .who p { font-size: 25px; line-height: 1.35; }
+.s26 .who p + p { margin-top: 12px; }
+.s1 .tilt { left: 110px; top: 350px; width: 1100px; transform-origin: 0 50%; transition: transform .3s ease-out; }
 .s1 h1 { font-size: 122px; font-weight: 600; line-height: 1.04; letter-spacing: -0.035em; }
 .s1 h1 .row { display: block; }
-.s1 .names { left: 110px; top: 710px; width: 1000px; display: grid; grid-template-columns: repeat(2, max-content); gap: 10px 60px; font-size: 27px; }
 
 /* === SLIDES 2, 4, 5, 8: DOT CAPTIONS === */
 .cap .num { display: block; font-size: 84px; margin-bottom: 10px; }
@@ -409,7 +415,16 @@ th { font-weight: 500; text-align: left; }
 <!-- === SLIDE 1: TITLE AND MEMBERS === -->
 <section class="slide s1 active">
 <div class="tilt"><h1 data-edit><span class="row reveal">Predicting Students</span><span class="row reveal" style="--d:.12s">Academic Success</span><span class="row reveal" style="--d:.24s">and <span class="dm">Dropout</span></span></h1></div>
-<div class="names reveal" style="--d:.5s"><span data-edit>Zuhaili Zakwan bin Zulhadi</span><span data-edit>Muhammad Irfan Muqri bin Abdul Manaf</span><span data-edit>Muhammad Iqram Aliff bin Ismail</span><span data-edit>Amar Hafiz bin Kamaludin</span></div>
+</section>
+
+<!-- === INTRODUCTION: MEMBERS AND PHOTOS === -->
+<section class="slide s26">
+<p class="sec reveal" data-edit>Introduction</p>
+<h2 class="reveal" data-edit>Meet our <span class="dm">team</span></h2>
+<div class="panel who reveal" style="left:110px;--c:#ffb47c;--d:0.15s"><div class="pic"><b aria-hidden="true">I</b></div><h3 data-edit>Iqram</h3><p data-edit>Muhammad Iqram Aliff bin Ismail</p><p class="mute" data-edit>Problem, feature selection, data split</p></div>
+<div class="panel who reveal" style="left:544px;--c:#7db4ff;--d:0.30s"><div class="pic"><b aria-hidden="true">A</b></div><h3 data-edit>Amar</h3><p data-edit>Amar Hafiz bin Kamaludin</p><p class="mute" data-edit>Dataset, parameters, stopping rules</p></div>
+<div class="panel who reveal" style="left:978px;--c:#bda4ff;--d:0.45s"><div class="pic"><b aria-hidden="true">M</b></div><h3 data-edit>Muqri</h3><p data-edit>Muhammad Irfan Muqri bin Abdul Manaf</p><p class="mute" data-edit>Network structure and tuning</p></div>
+<div class="panel who reveal" style="left:1412px;--c:#80e8d8;--d:0.60s"><div class="pic"><b aria-hidden="true">Z</b></div><h3 data-edit>Zul</h3><p data-edit>Zuhaili Zakwan bin Zulhadi</p><p class="mute" data-edit>Pre-processing, testing, conclusion</p></div>
 </section>
 
 <!-- === SLIDE 2: CLASS SPREAD === -->
@@ -663,7 +678,7 @@ const STILL = matchMedia('(prefers-reduced-motion: reduce)').matches || navigato
 const TICKER = ['CS2594B', 'ISP560', 'DR. KHAIRUL ADILAH BINTI AHMAD', 'IQRAM ALIFF', 'IRFAN MUQRI', 'AMAR HAFIZ', 'ZUHAILI ZAKWAN'];
 document.querySelectorAll('.ticker .loop').forEach(t => t.innerHTML = [0, 1, 2, 3].map(k => TICKER.map(w => `<span${k ? ' aria-hidden="true"' : ''}>${w}</span>`).join('')).join(''));
 /* === SLIDE MENU: short names shown when you click the page number === */
-const NAMES = ['Title and members', 'Class spread', 'Other challenges', 'The dataset', 'Dataset table', 'Network structure', 'Data cleaning', 'Outlier tables', 'Normalization', 'Scaling table', 'Ranker', 'Top 13 features', 'Train and test split', 'Split table', 'Parameter table', 'Stopping conditions', 'Seven runs table', 'Seven runs chart', 'Test accuracy', 'Evaluation table', 'Confusion matrix', 'Accuracy by class', 'Summary', 'References', 'Thank you'];
+const NAMES = ['Title', 'Introduction', 'Class spread', 'Other challenges', 'The dataset', 'Dataset table', 'Network structure', 'Data cleaning', 'Outlier tables', 'Normalization', 'Scaling table', 'Ranker', 'Top 13 features', 'Train and test split', 'Split table', 'Parameter table', 'Stopping conditions', 'Seven runs table', 'Seven runs chart', 'Test accuracy', 'Evaluation table', 'Confusion matrix', 'Accuracy by class', 'Summary', 'References', 'Thank you'];
 // each slide's own id (s1, s2 ...) picks its animation, so slides can be moved freely
 const KEY = slides.map(e => +e.className.match(/\bs(\d+)\b/)[1]);
 let current = 0, mouse = { x: 1500, y: 260, t: -1e9 };
@@ -712,7 +727,7 @@ const cap = new Float32Array(N * 4);
 function turnCap(t) {
     const yaw = .56 + .16 * Math.sin(t * .45) + (look.x - .5) * .6, pit = .5 + .08 * Math.sin(t * .6) + (look.y - .5) * .35, cy = Math.cos(yaw), sy = Math.sin(yaw), cp = Math.cos(pit), sp = Math.sin(pit), bob = Math.sin(t * .9) * 10;
     for (let i = 0; i < N; i++) { const q = i * 4, x = cap[q], y = cap[q + 1], z = cap[q + 2], c = cap[q + 3], rx = x * cy + z * sy, rz = z * cy - x * sy;
-        TX[i] = 1480 + rx * 250; TY[i] = 440 + (y * cp + rz * sp) * 250 + bob; TS[i] = 4.6 + rz * 1.1;
+        TX[i] = 1480 + rx * 250; TY[i] = 520 + (y * cp + rz * sp) * 250 + bob; TS[i] = 4.6 + rz * 1.1;
         if (c === 3) { const bz = (y * cp + rz * sp) / sp, u = rx * cy - bz * sy, v = bz * cy + rx * sy; TA[i] = rz < -.02 || (Math.abs(u) < 1.02 && Math.abs(v) < 1.02) ? 0 : 1; } }
 }
 /* === FINALE (slide 17): dots spell the words, lean away from the cursor, link to it like a network, and burst on every click === */
